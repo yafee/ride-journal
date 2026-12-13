@@ -1,0 +1,33 @@
+# Local environment
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+.codex/
+.agents/
+.vscode/
+.idea/
+*.pem
+*.key
+
+# Generated builds, previous publication checkout and QA artifacts
+/dist/
+/dist-minitool/
+/github-pages/
+/qa/
+/coverage/
+*.zip
+*.tsbuildinfo
+
+# Personal routes, original references and local-only regression tests
+*.gpx
+*.GPX
+*.fit
+*.FIT
+*.tcx
+*.TCX
+/samples/
+/mockups/
+/docs/superpowers/
+/tests/local-*.test.ts
