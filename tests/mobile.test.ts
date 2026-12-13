@@ -115,6 +115,7 @@ it('手机与桌面复用轨迹、文字、导入及导出控件，切换布局�
   const { setMobile, render } = await startMobile();
   const save = get('#mobile-header #export-btn');
   const upload = get('#import-dialog #file-input');
+  expect(upload.matches('input[type="file"]:enabled:not([hidden]):not([accept])')).toBe(true);
   get('[data-tool=text]').click();
   const title = get('#title-input') as HTMLInputElement;
   title.value = '骑到湖畔';

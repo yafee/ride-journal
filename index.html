@@ -24,7 +24,8 @@
           <p class="tagline">导入 GPX 或 FIT，生成一张可以分享的骑行卡片。</p>
         </div>
         <label class="dropzone" id="dropzone">
-          <input type="file" id="file-input" accept=".gpx,.fit" hidden />
+          <!-- 部分系统会把 GPX/FIT 识别为通用文件，交给 parseRide 按内容判断格式。 -->
+          <input type="file" id="file-input" />
           <svg class="mobile-only" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19h14a2 2 0 0 0 2-2V8H11L9 5H4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2Z"/></svg>
           <span class="drop-title">拖入文件，或点击选择</span>
           <span class="drop-hint">支持 .gpx 和 .fit，文件不会上传</span>

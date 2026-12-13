@@ -99,14 +99,6 @@ export function mountMobile(viewport: MediaQueryList, miniTool: boolean) {
   }
 
   opener.onclick = empty.onclick = openImport;
-  if (!miniTool) {
-    const drop = get('#dropzone');
-    drop.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      get('#file-input').click();
-    });
-  }
   get('#close-import').onclick = closeImport;
   dialog.addEventListener('cancel', event => { event.preventDefault(); closeImport(); });
   dialog.addEventListener('click', event => {
@@ -165,9 +157,6 @@ export function mountMobile(viewport: MediaQueryList, miniTool: boolean) {
       document.body.style.removeProperty('height');
     }
     if (!miniTool) {
-      upload.tabIndex = mobile ? 0 : -1;
-      if (mobile) upload.setAttribute('role', 'button');
-      else upload.removeAttribute('role');
       get('.drop-title').textContent = mobile ? '选择 GPX 或 FIT 文件' : '拖入文件，或点击选择';
       get('.drop-hint').textContent = mobile ? '仅在本机处理，文件不会上传' : '支持 .gpx 和 .fit，文件不会上传';
       save.textContent = mobile ? '导出' : '导出 PNG';
